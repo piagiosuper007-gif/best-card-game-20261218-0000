@@ -1,4 +1,4 @@
-// ASHBOUND v5 entrypoint: 72 cards, 6 suits, 9 bosses, volcano eruption every 24 ash burns 4 deck cards, ash wager stakes 10 HP for double damage — every card you burn arms your rival (+1 per 4 ash, forever) over the bright paper-cut table.
+// ASHBOUND v5 final: eruption every 24 ash burns 4 deck cards for 8 damage to both sides, ash wager stakes 10 HP for double damage, and every card you burn arms your rival +1 per 4 ash forever across 72 cards, 6 suits and 9 bosses.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
