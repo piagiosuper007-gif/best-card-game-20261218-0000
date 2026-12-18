@@ -1,3 +1,4 @@
+export const YOU_BURN_RIVAL_PLUS9_FOREVER=9;
 export const ASHBOUND_72CARDS_6SUITS_9BOSSES=72;
 export const RELICS24_ACH30_MODES4_COMBOS8=24;
 export const HAND7_ASH23=7,DECK31_NOREST=31;
@@ -44,7 +45,7 @@ export const MODES=[
  ["DAILY COURT","one seed for everyone","daily"],["PUZZLE TRICKS","12 fixed hands to solve","puzzle"]];
 export const COMBOS=[
  ["COURT PAIR","same rank twice in a row +4"],["FLUSH TRICK","win with trump suit +3"],
- ["ROYAL RUN","J then Q wins +8"],["ASH SURGE","every 6 ash +5 power"],
+ ["ROYAL RUN","J then Q wins +8"],["ASH ARSENAL","every 4 ash: rival +1 forever"],
  ["UNDERDOG","win with rank 3 or less +6"],["OVERKILL","win by 8 or more +5"],
  ["SUIT CHAIN","3 wins same suit +7"],["FINAL EMBER","last deck card +10"]];
 export const DECREES=[

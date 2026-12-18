@@ -1,3 +1,4 @@
+export const BURN_PLUS4_NOW_RIVAL_ARMED_FOREVER=4;
 export const CAMPAIGN9_ENDLESS_DAILY_PUZZLE=4;
 export const KEYS1TO7_B_BURNS_CARD_PLUS4=7;
 import{BOSSES,RELICS,SUITS}from"./data.js";
@@ -25,7 +26,7 @@ function startCampaign(m="campaign"){mode=m;relics=[];startDuel.score=0;
  const seed=m==="daily"?Number(new Date().toISOString().slice(0,10).replaceAll("-","")):(Math.random()*1e9)|0;
  startDuel(m==="endless"?4:0,seed)}
 function afterTrick(res){
- banner=res.winnerIsPlayer?`YOU WIN THE TRICK · −${res.dmg} BOSS HP · THEIR CARD BURNS`:`BOSS WINS · −${res.dmg} YOUR HP · YOUR CARD BURNS`;
+ banner=res.winnerIsPlayer?`YOU WIN · −${res.dmg} BOSS HP · ASH ARMS RIVAL +${res.arms}`:`BOSS WINS · −${res.dmg} YOUR HP · YOUR CARD BURNS → RIVAL +${res.arms}`;
  if(res.combo.names.length)banner+=" · "+res.combo.names.join(" + ");
  bannerUntil=performance.now()+2200;beep(res.winnerIsPlayer?660:196,.18,"sawtooth",.04);
  if(st.ash.length>=1)unlock("First Burn");if(st.ash.length>=25)unlock("Ash 25");if(st.ash.length>=50)unlock("Ash 50");
@@ -47,7 +48,7 @@ function playCard(i){
  if(screen!=="duel"||!st||i>=st.player.length)return;
  const card=st.player[i];
  if(burnMode){st.player.splice(i,1);st.ash.push(card);st.boost+=relics.includes("Ember Wick")?7:4;
-  burnMode=false;banner=`YOU BURN ${SUITS[card.suit][0]} ${card.rank} FOREVER · +${st.boost} POWER`;bannerUntil=performance.now()+2000;
+  burnMode=false;banner=`YOU BURN ${SUITS[card.suit][0]} ${card.rank}: +${st.boost} NOW · RIVAL ARMED FOREVER`;bannerUntil=performance.now()+2000;
   beep(140,.3,"sawtooth",.06);drawUp(st);return}
  if(st.leadCard&&st.leadBy==="boss"){
   if(!legalPlays(st.player,st.leadCard).includes(card)){banner=`MUST FOLLOW ${SUITS[st.leadCard.suit][0]} IF YOU CAN`;bannerUntil=performance.now()+1600;beep(160,.15);return}
@@ -96,7 +97,7 @@ function shotState(){
  st.relicPicks=[0,5,11];st.ach=["First Burn","Ash 25","Sovereign Slayer"];
 }
 if(shot){shotState();if(shot==="victory")st.bossIdx=8;screen=shot==="cover"?"duel":shot==="victory"?"win":shot;
- banner="YOU WIN · −14 BOSS HP · THEIR CARD BURNS";bannerUntil=Infinity}
+ banner="YOU BURN → RIVAL +5 FOREVER";bannerUntil=Infinity}
 function frame(t){
  if(screen==="title")drawTitle(ctx,t);
  else if(screen==="duel")drawDuel(ctx,st,t,{selected,banner:performance.now()<bannerUntil?banner:"",revealBoss:relics.includes("Void Lens")});
