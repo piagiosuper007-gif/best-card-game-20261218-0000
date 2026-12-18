@@ -1,4 +1,4 @@
-// ASHBOUND PHOENIX v3 entrypoint: 72 cards, 6 suits, 9 bosses — every card you burn arms your rival (+1 damage per 4 ash, forever).
+// ASHBOUND PHOENIX v3 entrypoint: 72 cards, 6 suits, 9 bosses, phoenix rebirth every 12 ash — every card you burn arms your rival (+1 per 4 ash, forever), and the phoenix of burning cards faces the black ash revenant over the floating table.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
