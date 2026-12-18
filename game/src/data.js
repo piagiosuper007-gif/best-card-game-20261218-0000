@@ -1,6 +1,8 @@
+export const ERUPTION_EVERY24ASH_BURNS4DECK_8DMG=24;
+export const ASH_WAGER_STAKE10HP_DOUBLE_DMG=10;
 export const YOU_BURN_RIVAL_PLUS9_FOREVER=9;
 export const ASHBOUND_72CARDS_6SUITS_9BOSSES=72;
-export const RELICS24_ACH30_MODES4_COMBOS8=24;
+export const RELICS24_ACH30_MODES4_COMBOS10=24;
 export const HAND7_ASH23=7,DECK31_NOREST=31;
 export const HP90_SCORE1240=1240,TRICKS36=36;
 export const SUITS=[
@@ -47,7 +49,8 @@ export const COMBOS=[
  ["COURT PAIR","same rank twice in a row +4"],["FLUSH TRICK","win with trump suit +3"],
  ["ROYAL RUN","J then Q wins +8"],["ASH ARSENAL","every 4 ash: rival +1 forever"],
  ["UNDERDOG","win with rank 3 or less +6"],["OVERKILL","win by 8 or more +5"],
- ["SUIT CHAIN","3 wins same suit +7"],["FINAL EMBER","last deck card +10"]];
+ ["SUIT CHAIN","3 wins same suit +7"],["FINAL EMBER","last deck card +10"],
+ ["ERUPTION","every 24 ash: volcano burns 4 deck cards, 8 dmg both"],["ASH WAGER","stake 10 HP: win doubles damage"]];
 export const DECREES=[
  "EMBER IS TRUMP","TIDE IS TRUMP","THORN IS TRUMP","STONE IS TRUMP","GALE IS TRUMP","VOID IS TRUMP",
  "LOW CARD WINS","BURN TWICE","NO HEALING","ASH POWERS ALL"];

@@ -9,8 +9,8 @@ of 6 suits (Ember, Tide, Thorn, Stone, Gale, Void), ranks 1–Q. Follow
 suit if you can; the trump suit beats everything — and trump rotates
 every 6 ash. The loser's card burns into the ash arsenal, permanently:
 every 4 ash, the rival deals +1 damage forever (cap +9). The deck never
-reshuffles. Burn your own card for +4 power now, draft 1 of 3 relics
-between 9 bosses, chain 8 combos, unlock 30 achievements across 4 modes
+reshuffles. Every 24 ash the volcano erupts: 4 deck cards burn and both sides take 8. Stake 10 HP on an ash wager (W) to double your damage. Burn your own card for +4 power now, draft 1 of 3 relics
+between 9 bosses, chain 10 combos, unlock 30 achievements across 4 modes
 (Campaign, Endless Ash, Daily Court, Puzzle Tricks).
 
 ## Run it

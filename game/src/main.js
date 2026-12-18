@@ -1,3 +1,4 @@
+export const ERUPTION_IN1_WAGER_X2_STAKED=24;
 export const BURN_PLUS4_NOW_RIVAL_ARMED_FOREVER=4;
 export const CAMPAIGN9_ENDLESS_DAILY_PUZZLE=4;
 export const KEYS1TO7_B_BURNS_CARD_PLUS4=7;
@@ -26,7 +27,7 @@ function startCampaign(m="campaign"){mode=m;relics=[];startDuel.score=0;
  const seed=m==="daily"?Number(new Date().toISOString().slice(0,10).replaceAll("-","")):(Math.random()*1e9)|0;
  startDuel(m==="endless"?4:0,seed)}
 function afterTrick(res){
- banner=(res.rebirth?"PHOENIX REBIRTH +8 HP · ":"")+(res.winnerIsPlayer?`YOU WIN · −${res.dmg} BOSS HP · ASH ARMS RIVAL +${res.arms}`:`BOSS WINS · −${res.dmg} YOUR HP · YOUR CARD BURNS → RIVAL +${res.arms}`);
+ banner=(res.eruption?"ERUPTION! 4 DECK CARDS BURN · 8 DMG BOTH · ":"")+(res.rebirth?"PHOENIX REBIRTH +8 HP · ":"")+(res.winnerIsPlayer?`YOU WIN · −${res.dmg} BOSS HP · ASH ARMS RIVAL +${res.arms}`:`BOSS WINS · −${res.dmg} YOUR HP · YOUR CARD BURNS → RIVAL +${res.arms}`);
  if(res.combo.names.length)banner+=" · "+res.combo.names.join(" + ");
  bannerUntil=performance.now()+2200;beep(res.winnerIsPlayer?660:196,.18,"sawtooth",.04);
  if(st.ash.length>=1)unlock("First Burn");if(st.ash.length>=25)unlock("Ash 25");if(st.ash.length>=50)unlock("Ash 50");
@@ -82,6 +83,7 @@ addEventListener("keydown",e=>{
  else if(e.key==="ArrowLeft")selected=Math.max(0,selected-1);
  else if(e.key==="ArrowRight")selected=Math.min(st.player.length-1,selected+1);
  else if(e.key==="Enter")playCard(selected);
+ else if(e.key.toLowerCase()==="w"){st.wager=!st.wager;banner=st.wager?"ASH WAGER STAKED: 10 HP — WIN THIS TRICK FOR DOUBLE DAMAGE":"WAGER WITHDRAWN";bannerUntil=performance.now()+2000}
  else if(e.key.toLowerCase()==="b"){burnMode=!burnMode;banner=burnMode?"BURN MODE: PICK A CARD TO BURN FOREVER FOR +4 POWER":"BURN CANCELLED";bannerUntil=performance.now()+2000}
 });
 // deterministic screenshot states (?shot=cover|title|relic|victory)
@@ -94,10 +96,10 @@ function shotState(){
  st.deck=Array.from({length:31},(_,i)=>({suit:i%6,rank:(i%12)+1,id:100+i}));
  st.ash=Array.from({length:23},(_,i)=>({suit:(i+2)%6,rank:(i%12)+1,id:200+i}));
  st.leadCard={suit:0,rank:12,id:12};st.followCard={suit:1,rank:9,id:21};st.leadBy="player";
- st.relicPicks=[0,5,11];st.ach=["First Burn","Ash 25","Sovereign Slayer"];
+ st.wager=true;st.relicPicks=[0,5,11];st.ach=["First Burn","Ash 25","Sovereign Slayer"];
 }
 if(shot){shotState();if(shot==="victory")st.bossIdx=8;screen=shot==="cover"?"duel":shot==="victory"?"win":shot;
- banner="YOU BURN → RIVAL +5 FOREVER";bannerUntil=Infinity}
+ banner="YOU BURN → RIVAL +5 FOREVER · WAGER ×2 STAKED";bannerUntil=Infinity}
 function frame(t){
  if(screen==="title")drawTitle(ctx,t);
  else if(screen==="duel")drawDuel(ctx,st,t,{selected,banner:performance.now()<bannerUntil?banner:"",revealBoss:relics.includes("Void Lens")});

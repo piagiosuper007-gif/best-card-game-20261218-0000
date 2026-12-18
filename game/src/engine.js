@@ -1,3 +1,5 @@
+export const ERUPTION24_BURNS4_BOTH8_SCORE200=24;
+export const WAGER10HP_WIN_X2_LOSE_STAKE=10;
 export const PHOENIX_REBIRTH_EVERY12ASH_HEAL8=12;
 export const BURN_ARMS_RIVAL_ASH4_MAX9=9;
 export const ASH23_RIVAL5_TRUMP_ROTATES_EVERY6=23;
@@ -32,7 +34,7 @@ export function newDuel(seed,bossIdx,playerHp=90,handSize=7){
  const player=deck.splice(0,handSize),boss=deck.splice(0,handSize);
  return{seed,bossIdx,deck,player,boss,ash:[],captured:[],trump:(rand()*6)|0,
   playerHp,bossHp:0,score:0,trick:0,leader:"player",leadCard:null,leadBy:null,
-  boost:0,bossBoost:0,poison:0,armor:0,hist:[],log:[],over:null,rand}}
+  boost:0,bossBoost:0,poison:0,armor:0,hist:[],log:[],over:null,rand,wager:false,eruptions:0}}
 export function resolveTrick(st,leadCard,followCard,leadBy){
  const trump=st.trump;
  const arms=rivalArms(st.ash.length); // ash already burned arms the rival on every trick
@@ -44,6 +46,8 @@ export function resolveTrick(st,leadCard,followCard,leadBy){
  const combo=winnerIsPlayer?comboBonus(st.hist,winCard,st.ash.length):{bonus:0,names:[]};
  let dmg=Math.max(1,r.margin)+combo.bonus+(winCard.suit===trump?3:0);
  if(winCard.suit===0)dmg+=2; // ember
+ const wagered=!!st.wager;st.wager=false;
+ if(wagered&&winnerIsPlayer)dmg*=2; // ASH WAGER: stake 10 HP, win doubles damage
  st.ash.push(loseCard); // IRREVERSIBLE: loser's card burns forever AND arms the rival
  if(st.ash.length%6===0)st.trump=(st.trump+1)%6;
  const rebirth=st.ash.length%12===0;if(rebirth)st.playerHp=Math.min(115,st.playerHp+8); // phoenix rebirth: every 12 ash, heal 8 // ash shifts the dominant suit: trump rotates every 6 ash
@@ -53,9 +57,15 @@ export function resolveTrick(st,leadCard,followCard,leadBy){
  }else{const dealt=Math.max(1,dmg+arms-st.armor);st.playerHp-=dealt;st.armor=0; // ash-armed rival hits harder forever
    if(winCard.suit===1)st.bossHp+=2;}
  if(st.poison>0&&winnerIsPlayer){st.bossHp-=st.poison}
+ if(wagered&&!winnerIsPlayer)st.playerHp-=10; // lost wager burns the 10 HP stake
+ let eruption=false;
+ if(st.ash.length>=24&&st.eruptions<Math.floor(st.ash.length/24)){
+  eruption=true;st.eruptions++; // VOLCANO ERUPTION every 24 ash
+  for(let i=0;i<4&&st.deck.length;i++)st.ash.push(st.deck.pop());
+  st.bossHp-=8;st.playerHp-=8;st.score+=200;}
  st.boost=0;st.bossBoost=0;st.leader=winnerIsPlayer?"player":"boss";
  st.log.push({trick:st.trick,winner:winnerIsPlayer?"player":"boss",dmg,combo:combo.names,burned:loseCard});
- return{winnerIsPlayer,dmg,combo,burned:loseCard,margin:r.margin,arms:rivalArms(st.ash.length),trump:st.trump,rebirth}}
+ return{winnerIsPlayer,dmg,combo,burned:loseCard,margin:r.margin,arms:rivalArms(st.ash.length),trump:st.trump,rebirth,eruption,wagered}}
 export function drawUp(st,handSize=7){for(const h of[st.player,st.boss])while(h.length<handSize&&st.deck.length)h.push(st.deck.pop())}
 export function duelOver(st){if(st.bossHp<=0)return"win";if(st.playerHp<=0)return"loss";
  if(!st.player.length&&!st.boss.length&&!st.deck.length)return st.bossHp<st.playerHp?"win":"loss";return null}

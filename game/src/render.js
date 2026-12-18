@@ -1,3 +1,5 @@
+export const ERUPTION_IN1BURN_ASH23OF24=23;
+export const WAGER_X2_RIVAL_PLUS5_FOREVER=5;
 export const ASHBOUND72_ASH23_RIVAL_PLUS5_FOREVER=23;
 export const REBIRTH_EVERY12ASH_HEAL8_TRUMP_ROTATES6=12;
 export const BURNED_CARDS_ARM_RIVAL_1PER4ASH_CAP9=9;
@@ -172,38 +174,45 @@ function ashArrow(c,x1,y1,x2,y2){
 export function drawDuel(c,st,t=0,opts={}){
  paintCourt(c,t,opts.seed||7);
  const boss=BOSSES[st.bossIdx],arms=Math.min(9,Math.floor(st.ash.length/4));
- c.fillStyle="#241812";rr(c,16,12,470,64,16);c.fill();c.strokeStyle="#ffd166";c.lineWidth=2.5;rr(c,16,12,470,64,16);c.stroke();
- txt(c,"ASHBOUND",251,36,38,"#ffd166");txt(c,"EVERY CARD YOU BURN ARMS YOUR RIVAL",251,62,15,"#ffb3a0");
- chip(c,500,12,160,"TRUMP",SUITS[st.trump][0]);
- chip(c,674,12,180,"ASH BURNED",String(st.ash.length));
- chip(c,868,12,190,"RIVAL POWER",`+${arms} FOREVER`,"#7c1d12");
- chip(c,1072,12,192,"SCORE",st.score.toLocaleString());
- hpBar(c,16,88,330,st.bossHp,boss[1],"#e63b1f",boss[0].toUpperCase()+" HP");
- txt(c,"RIVAL HAND",1004,100,16,"#241812");
+ c.fillStyle="#241812";rr(c,16,12,398,64,16);c.fill();c.strokeStyle="#ffd166";c.lineWidth=2.5;rr(c,16,12,398,64,16);c.stroke();
+ txt(c,"ASHBOUND",215,36,40,"#ffd166");txt(c,"EVERY CARD YOU BURN ARMS YOUR RIVAL",215,62,15,"#ffb3a0");
+ chip(c,426,12,168,"ASH BURNED",String(st.ash.length));
+ chip(c,606,12,214,"RIVAL POWER",`+${arms} FOREVER`,"#7c1d12");
+ const eruptIn=24-(st.ash.length%24);
+ chip(c,832,12,214,"ERUPTION IN",eruptIn===1?"1 BURN!":eruptIn+" BURNS","#9a3412");
+ chip(c,1058,12,206,"SCORE",st.score.toLocaleString());
+ hpBar(c,16,88,360,st.bossHp,boss[1],"#e63b1f",boss[0].toUpperCase()+" HP");
+ txt(c,`TRUMP ${SUITS[st.trump][0]} · DECK ${st.deck.length} · NO RESHUFFLE`,196,142,17,"#7c2d12");
+ txt(c,"RIVAL HAND",1022,100,16,"#241812");
  const oh=st.bossHand||st.boss||[];
- oh.forEach((card,i)=>{const n=oh.length,x=1004+(i-(n-1)/2)*76;
-  if(opts.revealBoss)drawCard(c,card,x,178,72,104,{rot:(i-(n-1)/2)*.05});
-  else drawBack(c,x,178,72,104,(i-(n-1)/2)*.05,boss[2])});
+ oh.forEach((card,i)=>{const n=oh.length,x=1022+(i-(n-1)/2)*66;
+  if(opts.revealBoss)drawCard(c,card,x,168,62,90,{rot:(i-(n-1)/2)*.05});
+  else drawBack(c,x,168,62,90,(i-(n-1)/2)*.05,boss[2])});
+ // ash gauge: progress to eruption (left), rival power gauge (right)
+ const gauge=(x,frac,label,sub,col)=>{c.fillStyle="rgba(36,24,18,.92)";rr(c,x,214,54,300,14);c.fill();
+  c.fillStyle=col;const fh=Math.max(8,Math.min(1,frac)*284);rr(c,x+7,214+292-fh,40,fh,9);c.fill();
+  txt(c,label+" "+sub,x+27,536,16,"#241812")};
+ gauge(20,(st.ash.length%24)/24,"ASH",`${st.ash.length%24}/24`,"#ff6b35");
+ gauge(1206,arms/9,"RIVAL",`+${arms}/9`,"#e63b1f");
  if(st.leadCard&&st.followCard){
-  drawCard(c,st.leadCard,430,392,225,322,{rot:-.05,glow:"#ffb03a",trump:st.leadCard.suit===st.trump});
-  flameLip(c,430,392,225,322);
-  drawCard(c,st.followCard,852,392,225,322,{rot:.05,glow:"#e63b1f",badge:"+"+arms,badgeColor:"#e63b1f"});
-  ashArrow(c,556,368,716,368);
-  if(opts.banner){c.fillStyle="#241812";rr(c,320,540,640,50,14);c.fill();c.strokeStyle="#ff6b35";c.lineWidth=3;rr(c,320,540,640,50,14);c.stroke();
-   txt(c,opts.banner,640,565,27,"#ffd166")}
+  drawCard(c,st.leadCard,418,398,242,346,{rot:-.05,glow:"#ffb03a",trump:st.leadCard.suit===st.trump});
+  flameLip(c,418,398,242,346);
+  drawCard(c,st.followCard,862,398,242,346,{rot:.05,glow:"#e63b1f",badge:"+"+arms,badgeColor:"#e63b1f"});
+  ashArrow(c,548,372,730,372);
+  if(opts.banner){c.fillStyle="#241812";rr(c,270,544,740,52,14);c.fill();c.strokeStyle="#ff6b35";c.lineWidth=3;rr(c,270,544,740,52,14);c.stroke();
+   txt(c,opts.banner,640,570,26,"#ffd166")}
  }else{
   txt(c,st.leader==="player"?"YOUR LEAD — PLAY A CARD":"BOSS LEADS…",640,392,38,"#241812");
   txt(c,`TRUMP ${SUITS[st.trump][0]} BEATS EVERY SUIT · EVERY 4 ASH: RIVAL +1 FOREVER`,640,438,20,"#7c2d12");
  }
- txt(c,`DECK ${st.deck.length} · NO RESHUFFLE`,140,566,18,"#241812");
- txt(c,`NEXT RIVAL +1 IN ${4-(st.ash.length%4)} BURNS`,1136,566,18,"#7c1d12");
- hpBar(c,16,602,210,st.playerHp,st.playerMax||90,"#1e9e57","YOUR HP");
+ hpBar(c,16,622,214,st.playerHp,st.playerMax||90,"#1e9e57","YOUR HP");
+ chip(c,1050,616,214,st.wager?"ASH WAGER":"PRESS W — WAGER",st.wager?"×2 STAKED":"STAKE 10 HP",st.wager?"#7c1d12":"#241812");
  const ph=st.player||[];
- ph.forEach((card,i)=>{const n=ph.length,x=640+(i-(n-1)/2)*124,y=682-(opts.selected===i?22:0);
-  drawCard(c,card,x,y,114,162,{rot:(i-(n-1)/2)*.04,glow:opts.selected===i?"#ffd166":null,trump:card.suit===st.trump});
-  txt(c,String(i+1),x,y+92,15,"#fff8e6")});
- c.fillStyle="#241812";c.fillRect(0,764,W,36);
- txt(c,"72 CARDS · 6 SUITS · 9 BOSSES · 24 RELICS · RIVAL +1 PER 4 ASH · REBIRTH +8 HP PER 12 ASH",640,782,19,"#ffd166");
+ ph.forEach((card,i)=>{const n=ph.length,x=640+(i-(n-1)/2)*117,y=700-(opts.selected===i?22:0);
+  drawCard(c,card,x,y,110,156,{rot:(i-(n-1)/2)*.04,glow:opts.selected===i?"#ffd166":null,trump:card.suit===st.trump});
+  txt(c,String(i+1),x,y+88,15,"#fff8e6")});
+ c.fillStyle="#241812";c.fillRect(0,760,W,40);
+ txt(c,"72 CARDS · 6 SUITS · 9 BOSSES · 24 RELICS · ERUPTION EVERY 24 ASH",640,780,22,"#ffd166");
 }
 export function drawTitle(c,t=0){
  paintCourt(c,t,21);
@@ -215,7 +224,7 @@ export function drawTitle(c,t=0){
  MODES.forEach((m,i)=>{const x=110+i*272;c.fillStyle=i===0?"#e63b1f":"#241812";rr(c,x,606,248,86,16);c.fill();
   c.strokeStyle="#ffd166";c.lineWidth=2;rr(c,x,606,248,86,16);c.stroke();
   txt(c,m[0],x+124,634,23,"#fff");txt(c,m[1],x+124,664,15,"#ffe9b8","center",700)});
- txt(c,"CLICK OR PRESS ENTER · KEYS 1–7 PLAY · B BURNS A CARD FOR +4 POWER",640,730,20,"#241812");
+ txt(c,"KEYS 1–7 PLAY · B BURN +4 · W WAGER 10 HP FOR ×2 · ERUPTION EVERY 24 ASH",640,730,20,"#241812");
  c.fillStyle="#241812";c.fillRect(0,764,W,36);
  txt(c,"72 CARDS · 6 SUITS · 9 BOSSES · 24 RELICS · 30 ACHIEVEMENTS · TRUMP ROTATES EVERY 6 ASH",640,782,19,"#ffd166");
 }
@@ -233,9 +242,9 @@ export function drawRelic(c,st,t=0){
   creature(c,[0,5,2][i],x,392,62,["#c2410c","#232946","#15803d"][i],"rgba(255,209,102,.8)");
   txt(c,r[0].toUpperCase(),x,492,27,"#241812");txt(c,r[1],x,532,19,"#6b4a2a","center",700);
   txt(c,`PRESS ${i+1}`,x,578,18,"#e63b1f")});
- txt(c,"24 RELICS · 8 COMBOS · EVERY RELIC CHANGES HOW YOU BURN",640,676,24,"#241812");
+ c.fillStyle="rgba(36,24,18,.92)";rr(c,290,650,700,48,14);c.fill();txt(c,"24 RELICS · 10 COMBOS · EVERY RELIC CHANGES HOW YOU BURN",640,674,23,"#ffd166");
  c.fillStyle="#241812";c.fillRect(0,764,W,36);
- txt(c,"COURT PAIR +4 · UNDERDOG +6 · ASH SURGE +5 · SUIT CHAIN +7 · ROYAL RUN +8",640,782,19,"#ffd166");
+ txt(c,"ERUPTION BURNS 4 DECK CARDS · WAGER ×2 · ROYAL RUN +8 · SUIT CHAIN +7",640,782,19,"#ffd166");
 }
 export function drawEnd(c,st,win,t=0){
  paintCourt(c,t,win?44:55);
@@ -247,7 +256,7 @@ export function drawEnd(c,st,win,t=0){
  txt(c,win?"THE SOVEREIGN'S LAST CARD BURNS":"YOUR DECK BURNED TO NOTHING — NO RESHUFFLE",640,154,20,"#fff");
  const stats=[["SCORE",st.score.toLocaleString()],["ASH BURNED",String(st.ash.length)],["TRICKS",String(st.trick)],["BOSSES DOWN",`${st.bossIdx+(win?1:0)} / 9`]];
  stats.forEach((s,i)=>chip(c,150+i*260,522,230,s[0],s[1]));
- txt(c,"ACHIEVEMENTS: "+(st.ach||["First Burn","Ash 25","Sovereign Slayer"]).join(" · "),640,626,20,"#241812");
+ c.fillStyle="rgba(36,24,18,.92)";rr(c,330,604,620,44,13);c.fill();txt(c,"ACHIEVEMENTS: "+(st.ach||["First Burn","Ash 25","Sovereign Slayer"]).join(" · "),640,626,20,"#ffd166");
  txt(c,win?"PRESS ENTER — NEW CAMPAIGN":"PRESS ENTER — RISE FROM ASH",640,684,26,"#241812");
  c.fillStyle=win?"#7c1d12":"#14532d";rr(c,416,706,448,48,14);c.fill();c.strokeStyle="#ffd166";c.lineWidth=2;rr(c,416,706,448,48,14);c.stroke();
  txt(c,win?"LOSE AND YOUR DECK BURNS TO NOTHING":"WIN AND THE SOVEREIGN'S CARD BURNS",640,730,17,"#fff");
