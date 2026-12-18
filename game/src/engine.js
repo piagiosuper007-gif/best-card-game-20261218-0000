@@ -1,3 +1,4 @@
+export const PHOENIX_REBIRTH_EVERY12ASH_HEAL8=12;
 export const BURN_ARMS_RIVAL_ASH4_MAX9=9;
 export const ASH23_RIVAL5_TRUMP_ROTATES_EVERY6=23;
 export const LOSER_BURNS_FOREVER_NO_RESHUFFLE=72;
@@ -44,7 +45,8 @@ export function resolveTrick(st,leadCard,followCard,leadBy){
  let dmg=Math.max(1,r.margin)+combo.bonus+(winCard.suit===trump?3:0);
  if(winCard.suit===0)dmg+=2; // ember
  st.ash.push(loseCard); // IRREVERSIBLE: loser's card burns forever AND arms the rival
- if(st.ash.length%6===0)st.trump=(st.trump+1)%6; // ash shifts the dominant suit: trump rotates every 6 ash
+ if(st.ash.length%6===0)st.trump=(st.trump+1)%6;
+ const rebirth=st.ash.length%12===0;if(rebirth)st.playerHp=Math.min(115,st.playerHp+8); // phoenix rebirth: every 12 ash, heal 8 // ash shifts the dominant suit: trump rotates every 6 ash
  st.captured.push(winCard);st.hist.push(winCard);st.trick++;
  if(winnerIsPlayer){st.bossHp-=Math.max(1,dmg-(st.bossArmor||0));st.score+=40+dmg*10;
    if(winCard.suit===1)st.playerHp+=2; if(winCard.suit===2)st.poison+=3; if(winCard.suit===3)st.armor+=3;
@@ -53,7 +55,7 @@ export function resolveTrick(st,leadCard,followCard,leadBy){
  if(st.poison>0&&winnerIsPlayer){st.bossHp-=st.poison}
  st.boost=0;st.bossBoost=0;st.leader=winnerIsPlayer?"player":"boss";
  st.log.push({trick:st.trick,winner:winnerIsPlayer?"player":"boss",dmg,combo:combo.names,burned:loseCard});
- return{winnerIsPlayer,dmg,combo,burned:loseCard,margin:r.margin,arms:rivalArms(st.ash.length),trump:st.trump}}
+ return{winnerIsPlayer,dmg,combo,burned:loseCard,margin:r.margin,arms:rivalArms(st.ash.length),trump:st.trump,rebirth}}
 export function drawUp(st,handSize=7){for(const h of[st.player,st.boss])while(h.length<handSize&&st.deck.length)h.push(st.deck.pop())}
 export function duelOver(st){if(st.bossHp<=0)return"win";if(st.playerHp<=0)return"loss";
  if(!st.player.length&&!st.boss.length&&!st.deck.length)return st.bossHp<st.playerHp?"win":"loss";return null}

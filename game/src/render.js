@@ -1,11 +1,15 @@
-export const YOU_BURN_ARROW_RIVAL_PLUS5_ASH23=23;
-export const ASH_ARSENAL23_NEXT_COUNTER_1BURN=1;
+export const PHOENIX72_ASH23_RIVAL_PLUS5_FOREVER=23;
+export const REBIRTH_EVERY12ASH_HEAL8_TRUMP_ROTATES6=12;
 import{SUITS,RANKS,FACES,BOSSES,RELICS,MODES,ACH}from"./data.js";
 export const W=1280,H=800;
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function txt(c,s,x,y,size,color,align="center",weight=900){c.fillStyle=color;c.font=`${weight} ${size}px Georgia,'Times New Roman',serif`;c.textAlign=align;c.textBaseline="middle";c.fillText(s,x,y)}
 function rng(seed){let a=seed;return()=>{a=a*1664525+1013904223>>>0;return a/4294967296}}
+const heroImg=new Image();heroImg.src="assets/hero.jpg";
 export function paintCourt(c,t=0,seed=7){
+ if(heroImg.complete&&heroImg.naturalWidth){c.drawImage(heroImg,0,0,W,H);
+  const vg=c.createLinearGradient(0,0,0,H);vg.addColorStop(0,"rgba(4,18,28,.42)");vg.addColorStop(.35,"rgba(4,18,28,0)");vg.addColorStop(.78,"rgba(10,6,10,.18)");vg.addColorStop(1,"rgba(10,6,10,.72)");
+  c.fillStyle=vg;c.fillRect(0,0,W,H);return}
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#fff6df");g.addColorStop(.45,"#ffd9a0");g.addColorStop(.78,"#ff9a5c");g.addColorStop(1,"#7a2b20");
  c.fillStyle=g;c.fillRect(0,0,W,H);
  const r=rng(seed);
@@ -152,30 +156,19 @@ export function drawDuel(c,st,t=0,opts={}){
  const boss=BOSSES[st.bossIdx];
  // title bar
  c.fillStyle="rgba(35,20,28,.92)";rr(c,18,14,520,66,16);c.fill();c.strokeStyle="#ffd98a";c.lineWidth=2.5;rr(c,18,14,520,66,16);c.stroke();
- txt(c,"ASHBOUND",278,40,40,"#ffd98a");txt(c,"EVERY CARD YOU BURN ARMS YOUR RIVAL",278,66,15,"#ffb3a0");
+ txt(c,"ASHBOUND PHOENIX",278,40,36,"#ffd98a");txt(c,"EVERY CARD YOU BURN ARMS YOUR RIVAL",278,66,15,"#ffb3a0");
  chip(c,556,14,168,"TRUMP SUIT",SUITS[st.trump][0]);
  chip(c,736,14,196,"ASH ARSENAL · BURNED",String(st.ash.length));
  chip(c,944,14,150,"RIVAL POWER",`+${Math.min(9,Math.floor(st.ash.length/4))} FOREVER`);
  chip(c,1106,14,156,"SCORE",st.score.toLocaleString());
- // boss portrait + hp
- c.fillStyle="#fff1cf";c.beginPath();c.arc(92,168,52,0,7);c.fill();c.strokeStyle=SUITS[boss[2]][1];c.lineWidth=6;c.stroke();
- suitGlyph(c,boss[2],92,162,34,SUITS[boss[2]][1]);txt(c,"BOSS",92,204,14,"#5e1f2e");
- txt(c,boss[0].toUpperCase(),164,140,24,"#2c1a14","left");txt(c,boss[3],164,166,16,"#5e2b1e","left",700);
- hpBar(c,164,182,300,st.bossHp,boss[1],"#e63b1f","BOSS HP");
+ hpBar(c,18,92,300,st.bossHp,boss[1],"#e63b1f",boss[0].toUpperCase()+" HP");
  // opponent hand (backs)
  const oh=st.bossHand||st.boss||[];
  oh.forEach((card,i)=>{const n=oh.length,x=862+(i-(n-1)/2)*82;
   if(opts.revealBoss)drawCard(c,card,x,168,78,112,{rot:(i-(n-1)/2)*.06});
   else drawBack(c,x,168,78,112,(i-(n-1)/2)*.06,boss[2])});
  
- // deck left / ash right
- for(let i=0;i<4;i++)drawBack(c,96-i*4,392-i*5,104,148,-.08,0);
- chip(c,28,486,150,"DECK LEFT",String(st.deck.length));
- txt(c,"NO RESHUFFLE",103,556,16,"#ffb3a0");
- for(let i=0;i<Math.min(5,st.ash.length);i++){const card=st.ash[st.ash.length-1-i];
-  drawCard(c,card,1176-i*5,392+i*4,104,148,{rot:.1-i*.05,burned:i===Math.min(5,st.ash.length)-1})}
- chip(c,1096,486,156,"ASH PILE",String(st.ash.length));
- txt(c,"GONE FOREVER",1174,556,16,"#ffb3a0");
+ txt(c,`DECK ${st.deck.length} · NO RESHUFFLE`,150,556,17,"#ffe9b8");txt(c,`ASH ${st.ash.length} · GONE FOREVER`,1174,556,17,"#ffb3a0");
  // center: CAUSE -> EFFECT diagram (readable at 253px): your card burns, ash flies, rival grows a weapon
  if(st.leadCard&&st.followCard){
   const arms=Math.min(9,Math.floor(st.ash.length/4));
@@ -200,7 +193,7 @@ export function drawDuel(c,st,t=0,opts={}){
   txt(c,String(i+1),x,y+88,14,"#ffe9b8")});
  // footer quantified
  c.fillStyle="rgba(20,16,32,.9)";c.fillRect(0,764,W,36);
- txt(c,"72 CARDS · 6 SUITS · 9 BOSSES · 24 RELICS · 30 ACHIEVEMENTS · BURN: +4 NOW, RIVAL +1 PER 4 ASH FOREVER",640,782,19,"#ffd98a");
+ txt(c,"72 CARDS · 6 SUITS · 9 BOSSES · 24 RELICS · RIVAL +1 PER 4 ASH · REBIRTH +8 HP PER 12 ASH",640,782,19,"#ffd98a");
 }
 export function drawTitle(c,t=0){
  paintCourt(c,t,21);
@@ -208,7 +201,7 @@ export function drawTitle(c,t=0){
  const fan=[{suit:1,rank:10,id:22},{suit:2,rank:11,id:35},{suit:0,rank:12,id:12},{suit:4,rank:11,id:59},{suit:5,rank:10,id:70}];
  fan.forEach((card,i)=>drawCard(c,card,640+(i-2)*196,430,190,272,{rot:(i-2)*.13,glow:i===2?"#ffd166":null,trump:i===2}));
  c.fillStyle="rgba(35,20,28,.94)";rr(c,240,52,800,150,24);c.fill();c.strokeStyle="#ffd98a";c.lineWidth=3;rr(c,240,52,800,150,24);c.stroke();
- txt(c,"ASHBOUND",640,108,76,"#ffd98a");
+ txt(c,"ASHBOUND PHOENIX",640,108,64,"#ffd98a");
  txt(c,"EVERY CARD YOU BURN ARMS YOUR RIVAL — +1 PER 4 ASH, FOREVER",640,162,22,"#ffb3a0");
  MODES.forEach((m,i)=>{const x=110+i*272;c.fillStyle=i===0?"#e63b1f":"rgba(20,16,32,.9)";rr(c,x,606,248,86,16);c.fill();
   c.strokeStyle="#ffd98a";c.lineWidth=2;rr(c,x,606,248,86,16);c.stroke();

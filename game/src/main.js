@@ -26,7 +26,7 @@ function startCampaign(m="campaign"){mode=m;relics=[];startDuel.score=0;
  const seed=m==="daily"?Number(new Date().toISOString().slice(0,10).replaceAll("-","")):(Math.random()*1e9)|0;
  startDuel(m==="endless"?4:0,seed)}
 function afterTrick(res){
- banner=res.winnerIsPlayer?`YOU WIN · −${res.dmg} BOSS HP · ASH ARMS RIVAL +${res.arms}`:`BOSS WINS · −${res.dmg} YOUR HP · YOUR CARD BURNS → RIVAL +${res.arms}`;
+ banner=(res.rebirth?"PHOENIX REBIRTH +8 HP · ":"")+(res.winnerIsPlayer?`YOU WIN · −${res.dmg} BOSS HP · ASH ARMS RIVAL +${res.arms}`:`BOSS WINS · −${res.dmg} YOUR HP · YOUR CARD BURNS → RIVAL +${res.arms}`);
  if(res.combo.names.length)banner+=" · "+res.combo.names.join(" + ");
  bannerUntil=performance.now()+2200;beep(res.winnerIsPlayer?660:196,.18,"sawtooth",.04);
  if(st.ash.length>=1)unlock("First Burn");if(st.ash.length>=25)unlock("Ash 25");if(st.ash.length>=50)unlock("Ash 50");

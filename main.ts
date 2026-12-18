@@ -1,4 +1,4 @@
-// ASHBOUND v2 entrypoint: 72 cards, 6 suits, 9 bosses — every card you burn arms your rival (+1 damage per 4 ash, forever).
+// ASHBOUND PHOENIX v3 entrypoint: 72 cards, 6 suits, 9 bosses — every card you burn arms your rival (+1 damage per 4 ash, forever).
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,7 +21,7 @@ import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const ASHBOUND_COURT = '72 cards · 6 suits · 9 bosses · 24 relics · you burn, rival +1 per 4 ash forever';
-console.log(`ASHBOUND COURT dossier: ${ASHBOUND_COURT}`);
+console.log(`ASHBOUND PHOENIX dossier: ${ASHBOUND_COURT}`);
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 

@@ -18,7 +18,7 @@ const page=await browser.newPage({viewport:{width:1280,height:800}});
 page.on("pageerror",e=>console.log("PAGEERROR",e.message));
 for(const[name,shot]of[["1-cover.jpg","cover"],["2-title.jpg","title"],["3-relic.jpg","relic"],["4-victory.jpg","victory"]]){
  await page.goto(`http://127.0.0.1:${port}/?shot=${shot}`);
- await page.waitForTimeout(700);
- await page.screenshot({path:join(root,"..","screenshots",name),type:"jpeg",quality:84});
+ await page.waitForTimeout(1800);
+ await page.screenshot({path:join(root,"..","screenshots",name),type:"jpeg",quality:70});
  console.log(name,"ok");}
 await browser.close();srv.close();
