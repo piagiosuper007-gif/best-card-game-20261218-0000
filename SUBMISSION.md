@@ -1,10 +1,13 @@
 # Submission — best-card-game-20261218-0000
 
-ASHBOUND PHOENIX v3 challenger (R1 v2 rank 7,938/9,960 score 400,774 —
-diagnosis: washed beige canvas cover, cluttered HUD boxes, generic suit
-glyphs unreadable at 253px). v3: painterly hero art as the real game
-background (phoenix of burning cards vs black ash revenant), decluttered
-duel HUD, same irreversible mechanism plus phoenix rebirth.
+ASHBOUND v4 challenger (R2 v3 rank 5,292/10,894 score 244,085 — down from
+R1 v2 400,774; diagnosis: dark painterly phoenix cover cluttered, cards
+unreadable at thumbnail, fake ash card instead of a real rival card).
+v4: bright paper-cut table (cream sky, giant sun, teal hills, black ash
+volcano), illustrated creature per suit (ember fox, tide turtle, thorn
+stag, stone golem, gale owl, void moth), two REAL giant cards centre —
+yours burning with flame lip, ash arrow to rival's card carrying a +5
+badge. Same irreversible mechanism.
 
 Mechanism: every losing/burned card joins the ash arsenal forever, deck
 never reshuffles; every 4 ash rival +1 damage forever (cap +9), trump
